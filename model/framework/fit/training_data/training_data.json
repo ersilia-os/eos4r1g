@@ -1,0 +1,41 @@
+{
+  "eos_id": "eos4r1g",
+  "slug": "entry-classifier",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "The labels are high or low accumulation in E. coli. For 49 of the 280 rows (42 of the 1s) accumulation was not measured: they are known antibiotics, labelled by whether they act on Gram-negative or only on Gram-positive bacteria.",
+  "licence_note": "Licence values are copied from the October record and are under review.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "entry_rank",
+      "status": "extracted",
+      "file": "data/entry_rank.csv",
+      "n_rows": 280,
+      "n_positives": 107,
+      "label_type": "binary",
+      "label_rule": "1 = high accumulation in E. coli, 0 = low (the authors' classes)",
+      "n_excluded": 0,
+      "n_dropped": 3,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/ai2050-mtb-penetration/blob/1a4240dbb35d5354da86a3a455de1f67dcd87ed6/data/processed/ml_datasets/richter2017.csv",
+      "source_key": "columns st_smiles and bin",
+      "former_name": "entry_proba",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "fit/README.md: final model trained on all of richter2017.csv (280 compounds, 107 actives); this replaces the old 'PROVISIONAL' caveat",
+      "note": "Richter et al. 2017 accumulation set, as processed by Ersilia (ai2050-mtb-penetration). fit/README.md confirms that this file trained the model. The 49 rows come from table6.csv in the source repository, which is Supplementary Table 7 of the paper. Ampicillin is in the file twice, with both labels. Three repeated rows were removed when the tables were joined. Descriptors: CheMeleon (eos9o72) and RDKit.",
+      "confidence": "high"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
